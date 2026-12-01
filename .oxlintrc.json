@@ -237,11 +237,7 @@
   "overrides": [
     {
       // Vite + Tauri config files
-      "files": [
-        "vite.config.{js,ts}",
-        "tauri.conf.json",
-        "*.config.{js,ts,mjs,cjs}"
-      ],
+      "files": ["vite.config.{js,ts}", "tauri.conf.json", "*.config.{js,ts,mjs,cjs}"],
       "rules": {
         "no-console": "off",
         "unicorn/no-anonymous-default-export": "off"
