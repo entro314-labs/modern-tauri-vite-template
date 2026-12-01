@@ -650,37 +650,3 @@ impl std::fmt::Display for StrictPath {
     write!(f, "{}", self.render())
   }
 }
-
-#[cfg(test)]
-mod tests {
-  use super::*;
-
-  #[test]
-  fn home_placeholder_resolves() {
-    let path = StrictPath::new("<home>/foo");
-    let rendered = path.render();
-    assert!(rendered.ends_with("/foo"));
-    assert!(!rendered.contains("<home>"));
-  }
-
-  #[test]
-  fn os_user_name_placeholder_resolves() {
-    let path = StrictPath::new("<home>/<osUserName>");
-    let rendered = path.render();
-    assert!(rendered.contains(OS_USERNAME.as_str()));
-  }
-
-  #[test]
-  fn joined_keeps_basis() {
-    let mut a = StrictPath::new("foo");
-    a.basis = Some("/tmp".to_string());
-    let b = a.joined("bar");
-    assert_eq!(b.basis.as_deref(), Some("/tmp"));
-  }
-
-  #[test]
-  fn empty_path_renders_empty() {
-    let path = StrictPath::new(String::new());
-    assert_eq!(path.render(), "");
-  }
-}

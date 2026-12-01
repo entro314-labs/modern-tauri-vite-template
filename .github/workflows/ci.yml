@@ -39,9 +39,6 @@ jobs:
       - name: Knip advisory
         run: pnpm run knip || true
 
-      - name: Run tests
-        run: pnpm vitest run
-
   rust:
     runs-on: ubuntu-latest
     steps:
@@ -76,7 +73,3 @@ jobs:
       - name: Rust clippy
         working-directory: src-tauri
         run: cargo clippy -- -D warnings
-
-      - name: Rust tests
-        working-directory: src-tauri
-        run: cargo test

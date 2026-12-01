@@ -1,5 +1,3 @@
-/// <reference types="vitest/config" />
-
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
@@ -38,10 +36,5 @@ export default defineConfig({
     // vite 8 (rolldown) no longer bundles esbuild; 'oxc' is the native minifier.
     minify: !process.env.TAURI_ENV_DEBUG ? 'oxc' : false,
     sourcemap: !!process.env.TAURI_ENV_DEBUG,
-  },
-  test: {
-    environment: 'jsdom',
-    globals: true,
-    setupFiles: ['src/test-setup.ts'],
   },
 })

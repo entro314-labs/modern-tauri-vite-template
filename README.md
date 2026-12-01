@@ -7,7 +7,7 @@
 
 This template is configured around current stable releases and modern defaults:
 
-- **Vite 7** + **Vitest 4** + **TypeScript 5.9**
+- **Vite 7** + **TypeScript 5.9**
 - Tauri Vite integration settings for host/HMR/build behavior
 - Tauri capability-based command permissions (`src-tauri/capabilities/default.json`)
 - Two-phase auto-updater (staged install-on-exit, release channels, settings card) — setup in `docs/UPDATER.md`; ships with placeholders guarded by `pnpm run check:updater`
@@ -43,7 +43,6 @@ pnpm tauri build
 | `scripts`                | Optional release/version/checksum automation scripts |
 | `src/styles`             | Global Tailwind import and CSS variables             |
 | `src-tauri/src/commands` | Tauri command functions                              |
-| `tests`                  | Frontend tests                                       |
 | `.github/workflows`      | CI pipelines                                         |
 
 ## Add a new Tauri command
@@ -66,8 +65,6 @@ pnpm tauri build
 - Tailwind CSS v4 (`@tailwindcss/vite`) - https://tailwindcss.com/docs/installation/using-vite
 - Zustand 5 - https://zustand.docs.pmnd.rs/
 - TanStack Router v1 - https://tanstack.com/router/latest
-- Vitest - https://vitest.dev/
-- Testing Library React - https://testing-library.com/docs/react-testing-library/intro/
 - Oxlint / Oxfmt / Oxlint tsgolint backend - https://oxc.rs/
 - Knip - https://knip.dev/
 - Lefthook - https://lefthook.dev/

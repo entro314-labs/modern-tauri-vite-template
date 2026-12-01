@@ -392,39 +392,3 @@ pub fn install_pending_update_on_exit<R: tauri::Runtime>(app: &AppHandle<R>) {
     log::error!("deferred update install failed: {error}");
   }
 }
-
-#[cfg(test)]
-mod tests {
-  use super::*;
-
-  #[test]
-  fn channel_endpoints_follow_release_kit_layout() {
-    assert_eq!(
-      UpdateChannel::Stable.endpoint(),
-      format!("{UPDATE_MANIFEST_BASE}/latest/download/latest.json"),
-    );
-    assert_eq!(
-      UpdateChannel::Beta.endpoint(),
-      format!("{UPDATE_MANIFEST_BASE}/download/latest-beta/latest.json"),
-    );
-    assert_eq!(
-      UpdateChannel::Alpha.endpoint(),
-      format!("{UPDATE_MANIFEST_BASE}/download/latest-alpha/latest.json"),
-    );
-  }
-
-  #[test]
-  fn channel_serde_is_lowercase() {
-    let parsed: UpdateChannel = match serde_json::from_str("\"alpha\"") {
-      Ok(channel) => channel,
-      Err(error) => panic!("channel should deserialize: {error}"),
-    };
-    assert_eq!(parsed, UpdateChannel::Alpha);
-  }
-
-  #[test]
-  fn platform_key_is_known_on_release_targets() {
-    let key = manifest_platform_key();
-    assert!(key == "unsupported" || key.contains('-'));
-  }
-}

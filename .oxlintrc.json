@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
 
-  "plugins": ["oxc", "typescript", "unicorn", "react", "jsx-a11y", "vitest", "import", "promise"],
+  "plugins": ["oxc", "typescript", "unicorn", "react", "jsx-a11y", "import", "promise"],
 
   "env": {
     // Tauri runs in a WebView - browser APIs available, but also Node-like via Tauri IPC.
@@ -187,16 +187,6 @@
     "promise/always-return": "error",
     "promise/no-callback-in-promise": "error",
 
-    // ─── Vitest ───────────────────────────────────────────────────────────────
-
-    "vitest/consistent-vitest-vi": "error",
-    "vitest/hoisted-apis-on-top": "error",
-    "vitest/no-import-node-test": "error",
-    "vitest/no-importing-vitest-globals": "error",
-    "vitest/prefer-called-once": "error",
-    "vitest/prefer-describe-function-title": "error",
-    "vitest/prefer-expect-type-of": "error",
-
     // ─── Unicorn ──────────────────────────────────────────────────────────────
 
     "unicorn/catch-error-name": ["error", { "name": "err" }],
@@ -249,7 +239,6 @@
       // Vite + Tauri config files
       "files": [
         "vite.config.{js,ts}",
-        "vitest.config.{js,ts}",
         "tauri.conf.json",
         "*.config.{js,ts,mjs,cjs}"
       ],
@@ -264,16 +253,6 @@
       "rules": {
         "no-console": "off",
         "unicorn/prefer-global-this": "off"
-      }
-    },
-    {
-      // Test files
-      "files": ["**/*.{test,spec}.{js,jsx,ts,tsx}", "**/__tests__/**", "**/test/**", "**/tests/**"],
-      "rules": {
-        "typescript/no-explicit-any": "off",
-        "no-unused-vars": "off",
-        "no-console": "off",
-        "promise/always-return": "off"
       }
     },
     {

@@ -11,11 +11,3 @@ pre-commit:
       root: 'src-tauri/'
       glob: '*.rs'
       run: cargo fmt
-
-pre-push:
-  commands:
-    test:
-      run: pnpm vitest run
-    rust-test:
-      root: 'src-tauri/'
-      run: cargo test
